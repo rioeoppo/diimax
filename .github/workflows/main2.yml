@@ -1,0 +1,26 @@
+name: main2
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: docker2
+  cancel-in-progress: true
+
+jobs:
+  run-docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Docker container
+        run: |
+          docker run \
+            --cap-add=NET_ADMIN \
+            --device=/dev/net/tun \
+            rioeoppo/ikr
